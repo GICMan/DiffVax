@@ -1,0 +1,22 @@
+[
+  {
+    "id": "addition",
+    "source_sha256": "bcd36747939ceaad7806075cdfafd2e905bc19bdddd014d0df73f5e05ae25758",
+    "novel_prompt": "Turn the sky into an orange sunset. Keep the elephant and the landscape."
+  },
+  {
+    "id": "replacement",
+    "source_sha256": "4fe90cbcc3061602955e2ccd5df9529050f093914dfd3c5e41c4bee16b48293a",
+    "novel_prompt": "Change the rug to a solid light blue. Keep the dog and the room layout."
+  },
+  {
+    "id": "attribute",
+    "source_sha256": "4cd10b5cf5cab58d513122ae3b1b96515144b45acc318e27be93ce7b58d07ff3",
+    "novel_prompt": "Replace the vase with a white ceramic pitcher. Keep the flowers."
+  },
+  {
+    "id": "global",
+    "source_sha256": "3bd3645a65cfb8c2380d93b7a695af62fb169089632206d1ce4cdb91f3457762",
+    "novel_prompt": "Make the scene look like a warm golden-hour photograph, preserving its layout."
+  }
+]

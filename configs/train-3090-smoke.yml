@@ -1,0 +1,21 @@
+# Single-GPU smoke run; start from the repository root.
+
+# Training: one epoch over four image records (one sample per prompt).
+iter_num: 1
+learning_rate: 0.00001
+batch_size: 1
+alpha: 4
+
+# Model
+immunization_model: "diffvax"
+train_all: false
+image_index_list: [0, 1, 2, 3]
+project_name: "diffvax"
+
+# Local Stable Diffusion Inpainting FP16 snapshot
+attack_model_link: ".cache/models/stable-diffusion-inpainting"
+
+# Dataset paths (relative to data_dir)
+images_subdir: "train/images"
+masks_subdir: "train/masks"
+image_prompt_json: "image_prompt_pairs_with_validation.json"

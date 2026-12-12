@@ -1,3 +1,5 @@
+from pathlib import Path
+
 from PIL import Image
 import torch
 from diffusers import (
@@ -13,9 +15,11 @@ from typing import Union, List, Optional, Callable
 
 class Attack:
     def __init__(self, model_link: str, scheduler: str = "DDIM"):
+        fp16_weights = Path(model_link) / "unet" / "diffusion_pytorch_model.fp16.safetensors"
         pipe_inpaint = StableDiffusionInpaintPipeline.from_pretrained(
             model_link,
             torch_dtype=torch.float16,
+            variant="fp16" if fp16_weights.is_file() else None,
         )
         if scheduler == "DDIM":
             pipe_inpaint.scheduler = DDIMScheduler.from_config(

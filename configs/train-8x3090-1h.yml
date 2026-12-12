@@ -1,0 +1,15 @@
+# ~1 hour on 8 RTX 3090s with the dataset and FP16 model already cached.
+# 1,600 image/prompt pairs / global batch 8 = 200 steps per epoch.
+# 22 epochs x 200 steps x ~0.8 s/step = ~59 minutes, plus startup.
+iter_num: 22
+learning_rate: 0.00001
+batch_size: 1  # Per GPU; global batch is 8.
+alpha: 4
+
+immunization_model: "diffvax"
+train_all: true
+project_name: "diffvax"
+
+attack_model_link: ".cache/models/stable-diffusion-inpainting"
+images_subdir: "train/images"
+masks_subdir: "train/masks"

@@ -30,12 +30,10 @@
 
 ## Installation
 
-```bash
-# Clone the repository
-git clone https://github.com/ozdentarikcan/DiffVax.git
-cd DiffVax
+For FLUX.2, use the [mask-free setup](#mask-free-flux2).
 
-# Create conda environment (recommended)
+```bash
+# From the repository root, create a conda environment (recommended)
 conda create -n diffvax python=3.12 -y
 conda activate diffvax
 
@@ -93,9 +91,11 @@ DiffVax/
 │       └── psnr.py, ssim.py, fsim.py, clip_score.py
 │
 ├── scripts/
-│   ├── train.py                        # Train the immunization model
+│   ├── train.py                        # Train the original inpainting model
+│   ├── train_mask_free.py               # Train the mask-free FLUX.2 extension
 │   ├── demo.py                         # End-to-end demo with comparison output
-│   ├── evaluate.py                     # Calculate image quality metrics
+│   ├── evaluate.py                     # Calculate per-image quality metrics
+│   ├── evaluate_jpeg.py                 # Evaluate JPEG robustness on validation data
 │   ├── compare_baselines.py            # Multi-image baseline comparison figure
 │   └── download_dataset.py             # Download dataset from Hugging Face
 │
@@ -208,6 +208,25 @@ python scripts/train.py \
     --output-dir outputs
 ```
 
+See [experiment commands](docs/experiments.md) for DDP training and JPEG evaluation.
+
+## Mask-free FLUX.2
+
+This experiment uses RGB-only immunization without masks or JPEG augmentation.
+It is separate from the paper's inpainting workflow. Use the uv environment on
+CUDA; the legacy `requirements.txt` does not support FLUX.2.
+
+```bash
+uv sync --locked --python 3.12
+uv run --locked --with pyarrow --with requests python scripts/build_ultraedit_freeform.py
+CUDA_VISIBLE_DEVICES=0 uv run --locked python scripts/train_mask_free.py \
+  --output-dir outputs/mask_free_smoke --steps 1 --samples 1
+```
+
+Check `outputs/mask_free_smoke/steps.jsonl` for editor gradients and a weight
+update. Use [paired multi-step edits](docs/experiments.md#paired-edit-evaluation)
+to test protection; the one-step loss is not an evaluation metric.
+
 ## Configuration
 
 Training hyperparameters are set in `configs/train.yml`:
@@ -216,7 +235,7 @@ Training hyperparameters are set in `configs/train.yml`:
 |-----------|---------|-------------|
 | `iter_num` | 1000000 | Number of training epochs |
 | `learning_rate` | 0.00001 | Adam optimizer learning rate |
-| `batch_size` | 5 | Training batch size |
+| `batch_size` | 5 | Training batch size per GPU |
 | `alpha` | 4 | Weight for perturbation imperceptibility loss |
 | `attack_model_link` | `runwayml/stable-diffusion-inpainting` | Diffusion model to defend against |
 | `train_all` | true | Train on all images (false = use `image_index_list`) |

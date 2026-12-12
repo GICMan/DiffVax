@@ -1,0 +1,15 @@
+# Single-node DDP run over the full dataset; launch from the repository root.
+# Start with one epoch and increase iter_num for longer runs.
+iter_num: 1
+learning_rate: 0.00001
+batch_size: 1  # Per GPU; 8 samples per full step on 8 GPUs.
+alpha: 4
+
+immunization_model: "diffvax"
+train_all: true
+project_name: "diffvax"
+
+# Local Stable Diffusion Inpainting FP16 snapshot (same as the 3090 smoke run).
+attack_model_link: ".cache/models/stable-diffusion-inpainting"
+images_subdir: "train/images"
+masks_subdir: "train/masks"

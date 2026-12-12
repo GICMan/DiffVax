@@ -35,43 +35,44 @@
 
             name = "ml";
 
-        packages = [ pkgs.uv pkgs.pi-coding-agent];
+            packages = [
+              pkgs.uv
+              pkgs.pi-coding-agent
+            ];
 
-        grammars = grammars: [
-          grammars.python
-          grammars.toml
-        ];
+            grammars = grammars: [
+              grammars.python
+              grammars.toml
+            ];
 
-        lsps = {
-          ruff = {
-            cmd = [
-              "ruff"
-              "server"
-            ];
-            filetypes = [ "python" ];
-            root_markers = [
-              "pyproject.toml"
-              "ruff.toml"
-              ".ruff.toml"
-              ".git"
-            ];
-          };
-          basedpyright = {
-            cmd = [
-              "basedpyright-langserver"
-              "--stdio"
-            ];
-            filetypes = [ "python" ];
-            root_markers = [
-              "pyproject.toml"
-              ".git"
-            ];
-          };
-        };
-
+            lsps = {
+              ruff = {
+                cmd = [
+                  "ruff"
+                  "server"
+                ];
+                filetypes = [ "python" ];
+                root_markers = [
+                  "pyproject.toml"
+                  "ruff.toml"
+                  ".ruff.toml"
+                  ".git"
+                ];
+              };
+              basedpyright = {
+                cmd = [
+                  "basedpyright-langserver"
+                  "--stdio"
+                ];
+                filetypes = [ "python" ];
+                root_markers = [
+                  "pyproject.toml"
+                  ".git"
+                ];
+              };
+            };
           };
         }
       );
     };
 }
-
